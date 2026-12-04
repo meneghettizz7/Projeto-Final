@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b111b">
+  <meta name="description" content="ParkControl — painel inteligente de monitoramento e controle de estacionamento.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>ParkControl — Gestão de estacionamento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="ParkControl início">
+        <img class="brand-logo" src="img/parkcontrol-logo.png" alt="ParkControl — Smart Parking System">
+      </a>
+      <div class="side-label">MENU PRINCIPAL</div>
+      <nav class="side-nav" aria-label="Menu principal">
+        <a class="nav-item active" href="#overview"><span class="nav-icon">▦</span> Visão geral</a>
+        <a class="nav-item" href="#parking"><span class="nav-icon">▤</span> Mapa do estacionamento</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-card"><span class="system-icon">✓</span><div><strong>Sistema operacional</strong><small>Aguardando comunicação da ESP32</small></div><i></i></div>
+        <div class="sidebar-foot">PARKCONTROL <span>•</span> VERSÃO 2.0</div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Painel</span><b>/</b> Visão geral</div>
+        <div class="top-actions">
+          <div class="connection" id="conexaoSite"><i></i> Aguardando ESP32</div>
+          <div class="avatar" aria-label="Administrador">A</div>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div><div class="eyebrow">CENTRAL DE MONITORAMENTO</div><h1>Visão geral</h1><p>Acompanhe automaticamente a ocupação das vagas em tempo real.</p></div>
+        <div class="date-card"><span class="date-icon">▦</span><div><small>DATA DE HOJE</small><strong id="dataAtual">--</strong><span id="horaAtual">--:--:--</span></div></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Resumo do estacionamento">
+        <article class="stat-card"><div class="stat-top"><span>Capacidade total</span><span class="stat-icon neutral">▦</span></div><div class="stat-value" id="totalVagas">04</div><div class="stat-foot">Vagas cadastradas</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Vagas disponíveis</span><span class="stat-icon green">✓</span></div><div class="stat-value" id="disponiveis">00</div><div class="stat-foot"><span class="mini-dot green-dot"></span> Prontas para uso</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Vagas ocupadas</span><span class="stat-icon orange">↗</span></div><div class="stat-value" id="ocupadas">00</div><div class="stat-foot"><span class="mini-dot orange-dot"></span> Veículos estacionados</div></article>
+        <article class="stat-card occupancy-card"><div class="stat-top"><span>Taxa de ocupação</span><span class="stat-icon blue">％</span></div><div class="stat-value"><span id="taxa">0</span><small>%</small></div><div class="progress-track"><span id="progressBar"></span></div><div class="stat-foot">Utilização do estacionamento</div></article>
+      </section>
+
+      <section class="panel parking-panel" id="parking">
+        <div class="panel-heading">
+          <div><div class="eyebrow">ACOMPANHAMENTO EM TEMPO REAL</div><h2>Mapa do estacionamento</h2><p>Visualize a situação atual de cada vaga.</p></div>
+          <div class="live-pill"><i></i> Monitoramento ativo</div>
+        </div>
+        <div class="map-toolbar"><div class="legend"><span><i class="legend-dot free"></i> Disponível</span><span><i class="legend-dot busy"></i> Ocupada</span></div><span class="map-caption">SETOR A <b>•</b> 4 VAGAS</span></div>
+        <div class="parking-lot">
+          <div class="lot-topline"><span><span id="gateStatus">Cancela: aguardando ESP32</span></span><span>ÁREA DE ESTACIONAMENTO</span></div>
+          <div class="parking-grid">
+            <article class="parking-slot available" data-slot="1"><div class="slot-head"><span class="slot-number">01</span><span class="status">LIVRE</span></div><div class="car-space"></div><div class="slot-foot"><span class="slot-indicator"></span><span class="slot-description">Vaga disponível</span></div></article>
+            <article class="parking-slot available" data-slot="2"><div class="slot-head"><span class="slot-number">02</span><span class="status">LIVRE</span></div><div class="car-space"></div><div class="slot-foot"><span class="slot-indicator"></span><span class="slot-description">Vaga disponível</span></div></article>
+            <article class="parking-slot available" data-slot="3"><div class="slot-head"><span class="slot-number">03</span><span class="status">LIVRE</span></div><div class="car-space"></div><div class="slot-foot"><span class="slot-indicator"></span><span class="slot-description">Vaga disponível</span></div></article>
+            <article class="parking-slot available" data-slot="4"><div class="slot-head"><span class="slot-number">04</span><span class="status">LIVRE</span></div><div class="car-space"></div><div class="slot-foot"><span class="slot-indicator"></span><span class="slot-description">Vaga disponível</span></div></article>
+          </div>
+          <div class="lot-bottomline"><span>← FLUXO DE CIRCULAÇÃO →</span></div>
+        </div>
+        <div class="panel-note"><span class="note-icon">i</span> A representação é atualizada automaticamente sempre que o estado de uma vaga é alterado.</div>
+      </section>
+
+      <footer><span>© <span id="anoAtual"></span> ParkControl</span><span>Gestão inteligente de estacionamento</span><span class="footer-status"><i></i> Sistema estável</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
